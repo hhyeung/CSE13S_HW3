@@ -4,6 +4,13 @@
 
 int getMSDigit(int x) {
    /* TODO: extract the leading digit of integer x and return it */
+   if (x == 0) {
+      return 0;
+   }
+   while (x > 9) {
+      x /= 10;
+   }
+   return x;
 }
 
 int main() {
@@ -12,5 +19,16 @@ int main() {
     * For each integer, obtain the leading digit
     * Calculate the frequencies of the leading digits
     * Print the frequencies on stdout */
+    int read;
+    int lead;
+    int nums[10] = {0};
+    while ((scanf("%d", &read))== 1) {
+      scanf("%d", &read);
+      lead = getMSDigit(read);
+      nums[lead] += 1;
+    }
+    for (int j = 0; j < 10; j++) {
+      printf("%d:%d ", j, nums[j]);
+    }
     return 0;
 }
